@@ -7,6 +7,8 @@ from .rozszerzenia import baza_danych, menedzer_logowania, migracje
 def create_app(tryb_uruchomienia="rozwojowa"):
     aplikacja = Flask(__name__)
     aplikacja.config.from_object(TRYBY_KONFIGURACJI[tryb_uruchomienia])
+    if not aplikacja.config["SECRET_KEY"]:
+        raise RuntimeError("Brak zmiennej SECRET_KEY")
     aplikacja.json.ensure_ascii = False
     aplikacja.logger.setLevel(logging.INFO)
 
